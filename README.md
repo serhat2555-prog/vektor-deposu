@@ -287,3 +287,26 @@ protoc --go_out=. --go_opt=module=vektordeposu --go-grpc_out=. --go-grpc_opt=mod
 ```
 
 Değişikliğin gerekçesi README'nize yazılmalıdır.
+
+## 9. Görev C — T1 dağılımı ve çökme testleri
+
+Linux veya WSL'de Go ve Python 3 ile `bash scripts/cokme-testi.sh` çalıştırılır.
+Betik geçici klasörlerde iki ayrı yerel küme kurar. Mevcut Docker kümesini ve
+veri klasörlerini kullanmaz. [Görev C açıklaması](g%C3%B6rev%20c.md) test
+adımlarını ve sonuçları içerir.
+
+Beş düğüm, `KOPYA=2`, `DEPO=disk`, `YERLESIM=shard` ve `sahte-embedder` ile
+10.000 başarılı ADD sonrasında alınan T1 çıktısı aşağıdadır.
+
+```text
+DUGUM 1 127.0.0.1:44285 CANLI 4014
+DUGUM 2 127.0.0.1:41735 CANLI 4012
+DUGUM 3 127.0.0.1:45445 CANLI 3994
+DUGUM 4 127.0.0.1:54499 CANLI 3982
+DUGUM 5 127.0.0.1:58405 CANLI 3998
+TOPLAM 10000
+```
+
+10.000 benzersiz kayıt için 20.000 fiziksel kopya oluştu. Düğüm başına
+ortalama 20.000 / 5 = 4.000 kopyadır. ±%20 sınırları 3.200 ve 4.800'dür.
+En büyük sapma 4. düğümde 18 / 4.000 = %0,45 oldu. Beş düğüm de ölçütü sağladı.
