@@ -46,12 +46,17 @@ func (s *Sunucu) Ara(ctx context.Context, r *kumepb.AraIstek) (*kumepb.AraCevap,
 	if r.K == 0 || r.K > 100 {
 		return nil, status.Error(codes.InvalidArgument, "k 1-100 arasında olmalıdır")
 	}
-	sonuclar, err := s.Depo.Ara(sorgu, int(r.K))
+	// İstemciye her defasında en fazla k satır gönderilir.
+	atla := int(r.Atla)
+	if atla >= s.Depo.Sayi() && atla > 0 {
+		return &kumepb.AraCevap{}, nil
+	}
+	sonuclar, err := s.Depo.Ara(sorgu, atla+int(r.K))
 	if err != nil {
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 	c := &kumepb.AraCevap{}
-	for _, x := range sonuclar {
+	for _, x := range sonuclar[min(atla, len(sonuclar)):] {
 		c.Sonuclar = append(c.Sonuclar, &kumepb.Sonuc{Id: x.ID, Skor: x.Skor, Metin: x.Metin})
 	}
 	return c, nil
