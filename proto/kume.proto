@@ -85,6 +85,7 @@ message GetirCevap {
 message AraIstek {
   bytes vektor = 1; // 1536 bayt
   uint32 k = 2;
+  uint32 atla = 3; // ilk sayfadaki katalog dışı kayıtların yerine sonraki adayları iste
 }
 
 message Sonuc {
